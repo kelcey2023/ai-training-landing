@@ -181,7 +181,7 @@
     .dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.14); }
     .product-body { padding: 18px; display: grid; gap: 14px; }
     .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .kpi, .panel, .stack-item, .syllabus-item, .step, .quote, .faq-item, .case {
+    .kpi, .panel, .stack-item, .syllabus-item, .step, .quote, .faq-item, .case, .contact-card, .wechat-card, .form-card, .trust-card {
       background: rgba(255,255,255,.04);
       border: 1px solid rgba(255,255,255,.07);
       border-radius: 18px;
@@ -358,6 +358,90 @@
     .faq-item { padding: 18px 20px; }
     .faq-item strong { display: block; margin-bottom: 8px; font-size: 16px; }
 
+    .contact-grid, .cta-grid {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; align-items: center;
+    }
+    .contact-card, .wechat-card, .form-card, .trust-card { padding: 22px; }
+    .contact-shell {
+      position: relative; overflow: hidden;
+      padding: 30px;
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.025));
+    }
+    .contact-shell::before, .cta-shell::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 20% 10%, rgba(255,255,255,.12), transparent 26%);
+      pointer-events: none;
+    }
+    .contact-card h3, .wechat-card h3, .form-card h3, .trust-card h3 { margin: 0 0 12px; font-size: 22px; }
+    .contact-list, .trust-list { display: grid; gap: 12px; margin-top: 16px; }
+    .contact-item, .trust-item {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.07);
+    }
+    .contact-item strong, .trust-item strong { display: block; margin-bottom: 6px; font-size: 14px; }
+    .contact-item span, .trust-item span { color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .mini-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+    .form-card form { display: grid; gap: 14px; }
+    .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { display: grid; gap: 8px; font-size: 13px; color: #dce8ff; font-weight: 700; }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(7, 16, 30, .88);
+      color: #fff;
+      border-radius: 14px;
+      padding: 14px 14px;
+      font: inherit;
+      outline: none;
+    }
+    textarea { min-height: 130px; resize: vertical; }
+    input::placeholder, textarea::placeholder { color: #7d93b3; }
+    .form-tip { color: var(--muted); font-size: 13px; line-height: 1.7; margin-top: 4px; }
+    .wechat-wrap {
+      display: grid; grid-template-columns: 160px 1fr; gap: 18px; align-items: center;
+      margin-top: 14px;
+    }
+    .qr-box {
+      width: 160px; height: 160px; border-radius: 20px;
+      background:
+        linear-gradient(135deg, #ffffff, #eef4ff);
+      padding: 10px;
+      display: grid; place-items: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,.22);
+    }
+    .qr-inner {
+      width: 100%; height: 100%; border-radius: 14px;
+      background:
+        linear-gradient(90deg, #000 10px, transparent 10px) 0 0/22px 22px,
+        linear-gradient(#000 10px, transparent 10px) 0 0/22px 22px,
+        linear-gradient(90deg, transparent 12px, #000 12px, #000 16px, transparent 16px) 0 0/22px 22px,
+        linear-gradient(transparent 12px, #000 12px, #000 16px, transparent 16px) 0 0/22px 22px,
+        #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .qr-inner::before, .qr-inner::after {
+      content: "";
+      position: absolute;
+      width: 34px; height: 34px;
+      border: 7px solid #000;
+      background: #fff;
+    }
+    .qr-inner::before { top: 10px; left: 10px; }
+    .qr-inner::after { bottom: 10px; right: 10px; }
+    .wechat-note { color: var(--muted); line-height: 1.8; }
+    .wechat-tag {
+      display: inline-flex; padding: 8px 12px; border-radius: 999px; font-size: 12px; font-weight: 800;
+      background: rgba(82,229,219,.12); border: 1px solid rgba(82,229,219,.18); color: #d8fffb;
+      margin-bottom: 10px;
+    }
+
     .cta {
       padding: 42px 0 64px;
     }
@@ -367,16 +451,6 @@
       border-radius: 30px;
       border: 1px solid rgba(255,255,255,.08);
       background: linear-gradient(135deg, rgba(110,168,255,.12), rgba(143,113,255,.11) 48%, rgba(82,229,219,.08));
-    }
-    .cta-shell::before {
-      content: "";
-      position: absolute; inset: 0;
-      background: radial-gradient(circle at 20% 10%, rgba(255,255,255,.12), transparent 26%);
-      pointer-events: none;
-    }
-    .cta-grid {
-      position: relative; z-index: 1;
-      display: grid; grid-template-columns: 1.1fr .9fr; gap: 22px; align-items: center;
     }
     footer {
       padding: 0 0 36px;
@@ -390,19 +464,20 @@
     }
 
     @media (max-width: 1080px) {
-      .hero-grid, .product-grid, .open-source, .cta-grid, .feature-panel, .grid-4, .grid-3, .quotes, .pricing { grid-template-columns: 1fr; }
+      .hero-grid, .product-grid, .open-source, .contact-grid, .cta-grid, .feature-panel, .grid-4, .grid-3, .quotes, .pricing { grid-template-columns: 1fr; }
       .logo-row { grid-template-columns: repeat(3, 1fr); }
     }
     @media (max-width: 780px) {
       .nav-links { display: none; }
       .nav-inner { min-height: 68px; }
-      .hero-shell, .cta-shell { padding: 22px; }
-      .kpi-grid, .ticker, .grid-2 { grid-template-columns: 1fr; }
+      .hero-shell, .cta-shell, .contact-shell { padding: 22px; }
+      .kpi-grid, .ticker, .grid-2, .field-grid, .wechat-wrap { grid-template-columns: 1fr; }
       .logo-row { grid-template-columns: repeat(2, 1fr); }
       .pricing { grid-template-columns: 1fr; }
       .step { grid-template-columns: 1fr; }
       .step-no { width: 48px; height: 48px; border-radius: 14px; }
       .nav-actions .btn-ghost { display: none; }
+      .qr-box { width: 140px; height: 140px; }
     }
   </style>
 </head>
@@ -439,7 +514,7 @@
               <div class="eyebrow">⚡ 面向企业培训、训练营招生、课程交付的 AI 教学平台</div>
               <h1>把 <span class="gradient">AI 培训</span><br/>做成真正能交付、能复用、能转化的产品</h1>
               <p class="lead">
-                参考 OpenMAIC 的产品官网表达方式，我们把传统“课程介绍页”升级为更像一款教学平台的官网：既能展示课程体系、案例与交付流程，也能承接企业内训、训练营招生、顾问服务、私有化部署与长期运营。
+                这不是一张普通的培训介绍页，而是一套面向企业内训、AI 训练营、顾问服务和课程交付的转化型官网。它同时服务于品牌展示、客户咨询、报名收集、案例沉淀与后续迭代，让培训业务从“卖课”升级到“卖一套完整的解决方案”。
               </p>
 
               <div class="badge-row">
@@ -451,8 +526,8 @@
               </div>
 
               <div class="hero-actions">
-                <a class="btn btn-primary" href="#contact">获取演示版</a>
-                <a class="btn btn-ghost" href="#repo">看平台结构</a>
+                <a class="btn btn-primary" href="#contact">立即预约咨询</a>
+                <a class="btn btn-ghost" href="#apply">填写报名表单</a>
               </div>
 
               <div class="mini-metrics">
@@ -817,6 +892,126 @@
       </div>
     </section>
 
+    <section class="section" id="apply">
+      <div class="container">
+        <div class="section-head">
+          <span class="kicker">Lead capture</span>
+          <h2>把咨询、报名、加微信三条线放到同一个转化区</h2>
+          <p>这一版补上了真正可用的转化入口：用户可以直接提交需求、预约演示、扫描微信二维码，或者跳转外部表单系统继续收集线索。</p>
+        </div>
+        <div class="contact-shell">
+          <div class="contact-grid">
+            <div>
+              <div class="contact-card">
+                <h3>企业咨询 / 训练营报名入口</h3>
+                <p>适合放你的真实业务信息、联系人、微信号、邮箱、飞书表单或公众号链接。当前先用占位内容搭好结构，后续只要替换文案和链接即可。</p>
+                <div class="contact-list">
+                  <div class="contact-item">
+                    <strong>合作方向</strong>
+                    <span>企业 AI 内训、管理层认知升级、内容团队提效、AI Agent 工作流训练、训练营招生页搭建。</span>
+                  </div>
+                  <div class="contact-item">
+                    <strong>建议响应时效</strong>
+                    <span>工作日 24 小时内回复；如为企业培训需求，建议直接留下公司 / 团队规模 / 预期目标。</span>
+                  </div>
+                  <div class="contact-item">
+                    <strong>推荐线索收集方式</strong>
+                    <span>网页表单 + 微信二维码 + 飞书 / 问卷星 / Google Form 三选一，方便后续统一跟进。</span>
+                  </div>
+                </div>
+                <div class="mini-cta">
+                  <a class="btn btn-primary" href="#form">立即填写需求</a>
+                  <a class="btn btn-ghost" href="mailto:hello@example.com">发送邮件咨询</a>
+                </div>
+              </div>
+              <div class="wechat-card" style="margin-top:18px;">
+                <span class="wechat-tag">建议替换为真实微信二维码</span>
+                <h3>微信咨询区</h3>
+                <div class="wechat-wrap">
+                  <div class="qr-box">
+                    <div class="qr-inner" aria-label="微信二维码占位图"></div>
+                  </div>
+                  <div>
+                    <p class="wechat-note">
+                      这里现在是一个二维码占位图，方便你先上线。后续你只要把这里换成真实微信二维码图片，就能形成“网页 → 微信私聊”的转化链路。
+                    </p>
+                    <div class="contact-list">
+                      <div class="contact-item">
+                        <strong>推荐文案</strong>
+                        <span>扫码添加顾问微信，备注“AI 培训”即可优先通过。</span>
+                      </div>
+                      <div class="contact-item">
+                        <strong>建议配套信息</strong>
+                        <span>企业名称、岗位、团队规模、想做内训还是训练营、预计时间窗口。</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="form">
+              <div class="form-card">
+                <h3>预约演示 / 报名表单</h3>
+                <form>
+                  <div class="field-grid">
+                    <label>
+                      姓名
+                      <input type="text" placeholder="例如：张老师 / 李总" />
+                    </label>
+                    <label>
+                      手机 / 微信
+                      <input type="text" placeholder="方便后续联系" />
+                    </label>
+                  </div>
+                  <div class="field-grid">
+                    <label>
+                      公司 / 机构
+                      <input type="text" placeholder="例如：某教育科技公司" />
+                    </label>
+                    <label>
+                      需求类型
+                      <select>
+                        <option>企业 AI 内训</option>
+                        <option>公开训练营招生</option>
+                        <option>顾问方案咨询</option>
+                        <option>官网 / 落地页定制</option>
+                      </select>
+                    </label>
+                  </div>
+                  <label>
+                    你的核心目标
+                    <textarea placeholder="例如：想给 30 人内容团队做 AI 提效培训；想搭一个训练营招生页；想把顾问服务做成更容易成交的官网。"></textarea>
+                  </label>
+                  <div class="mini-cta">
+                    <a class="btn btn-primary" href="javascript:void(0)">提交需求（可接真实表单）</a>
+                    <a class="btn btn-ghost" href="https://ai-training-landing-mauve.vercel.app" target="_blank" rel="noopener">查看当前线上版</a>
+                  </div>
+                  <p class="form-tip">当前表单是静态展示版。你后续可以把提交按钮改接到：飞书表单、Google Form、问卷星、Typeform、企业微信客服，或自建表单接口。</p>
+                </form>
+              </div>
+              <div class="trust-card" style="margin-top:18px;">
+                <h3>为什么这块很重要？</h3>
+                <div class="trust-list">
+                  <div class="trust-item">
+                    <strong>不是只有“看起来更专业”</strong>
+                    <span>更关键的是，用户终于知道下一步该做什么：提交需求、扫码加微信、预约演示、发邮件。</span>
+                  </div>
+                  <div class="trust-item">
+                    <strong>你后续接 CRM 会更顺</strong>
+                    <span>表单字段现在已经按线索管理逻辑设计好了，后面接飞书表格、Notion、Airtable 都很自然。</span>
+                  </div>
+                  <div class="trust-item">
+                    <strong>适合继续做投放页</strong>
+                    <span>如果以后要跑公众号、朋友圈、短视频引流，这个结构比纯展示页更能接住流量。</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="section" id="faq">
       <div class="container">
         <div class="section-head">
@@ -850,22 +1045,22 @@
           <div class="cta-grid">
             <div>
               <span class="kicker">Ready to launch</span>
-              <h2>把教学培训页升级成一个真正能打的平台官网</h2>
+              <h2>现在这版已经能真正拿去承接咨询和报名了</h2>
               <p>
-                现在这个版本已经更接近 OpenMAIC 那种“项目官网”表达方式：结构更稳、信任感更强、部署更轻。下一步就是上传到 GitHub，并发布到 Vercel，拿到可分享链接。
+                我已经把它从“展示型页面”进一步补成“转化型落地页”：增加了报名按钮、静态表单结构、微信二维码区和更完整的首页表达。下一步最值得做的，是替换成你的真实品牌信息、联系人和域名。
               </p>
             </div>
             <div>
               <div class="repo-box">
                 <div class="repo-head">
                   <strong>Next steps</strong>
-                  <span style="color: var(--muted);">GitHub + Vercel</span>
+                  <span style="color: var(--muted);">Branding + Domain</span>
                 </div>
                 <div class="repo-body">
-                  <div class="repo-line">1. 创建仓库并推送代码</div>
-                  <div class="repo-line">2. 连接 Vercel 项目</div>
-                  <div class="repo-line">3. 获得可分享链接</div>
-                  <div class="repo-line">4. 后续继续迭代内容与表单</div>
+                  <div class="repo-line">1. 替换真实微信二维码 / 联系方式</div>
+                  <div class="repo-line">2. 把提交按钮接到真实表单</div>
+                  <div class="repo-line">3. 绑定自有域名</div>
+                  <div class="repo-line">4. 继续扩多页面和案例页</div>
                 </div>
               </div>
             </div>
